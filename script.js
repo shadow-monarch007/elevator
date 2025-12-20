@@ -18,6 +18,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const revealElements = document.querySelectorAll('.reveal');
     revealElements.forEach(el => observer.observe(el));
     
+    // Product Card Click Interaction
+    const productCards = document.querySelectorAll('.product-card');
+    productCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            // Don't toggle if clicking the button directly
+            if (e.target.closest('a')) return;
+            
+            // Toggle image mode
+            card.classList.toggle('image-mode');
+        });
+    });
+
     // Navbar background on scroll
     const navbar = document.getElementById('navbar');
     const backToTopBtn = document.getElementById('back-to-top');

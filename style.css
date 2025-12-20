@@ -98,3 +98,80 @@ details[open] summary ~ * { animation: sweep .4s cubic-bezier(0.16, 1, 0.3, 1); 
     transform: translateY(-5px);
     box-shadow: 0 6px 16px rgba(245, 158, 11, 0.5);
 }
+
+/* Product Image Reveal Animation */
+.product-reveal-img {
+    opacity: 0;
+    transform: scale(1.05);
+    will-change: opacity, transform;
+}
+
+/* When the background container becomes active, trigger the image animation */
+.reveal.active .product-reveal-img {
+    animation: cardBgSettle 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    /* No delay on the image itself, it starts as soon as the container is active */
+}
+
+@keyframes cardBgSettle {
+    0% {
+        opacity: 0;
+        transform: scale(1.05);
+    }
+    15% {
+        opacity: 1; /* Full visibility at peak */
+        transform: scale(1.05);
+    }
+    60% {
+        opacity: 1; /* Hold the highlight */
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 0.25; /* Settle to visible background */
+        transform: scale(1);
+    }
+}
+
+/* Dark card specific adjustment - slightly higher settled opacity for visibility */
+.bg-royal-navy .reveal.active .product-reveal-img {
+    animation-name: cardBgSettleDark;
+}
+
+@keyframes cardBgSettleDark {
+    0% { opacity: 0; transform: scale(1.05); }
+    15% { opacity: 0.8; transform: scale(1.05); } /* High peak for dark bg */
+    60% { opacity: 0.8; transform: scale(1.05); }
+    100% { opacity: 0.3; transform: scale(1); } /* Visible settled state */
+}
+
+/* Override reveal transform for background images container */
+.reveal-bg-img {
+    transform: none !important;
+    filter: none !important;
+    /* The container fades in quickly to reveal the image animation inside */
+    transition: opacity 0.5s ease-out !important;
+}
+
+/* Product Card Interaction */
+.product-card.image-mode .product-content-text {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.product-card.image-mode .product-reveal-img {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+    transition: all 0.5s ease-out;
+    animation: none !important; /* Stop the settle animation */
+}
+
+/* Hide gradients in image mode to show clear image */
+.product-card.image-mode .reveal-bg-img .absolute {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* Ensure button stays visible and clickable */
+.product-card a {
+    position: relative;
+    z-index: 20;
+}
